@@ -24,5 +24,11 @@ embedding → cosine vs template → T-norm (cohort baked in) → z_score
 ## Evaluating it honestly
 In-distribution EER flatters you. Prefer a **cross-source protocol**: fit calibration on impostor pool A, measure FAR on a pool B never seen in training, plus real positive captures for TAR.
 
+## Run
+```bash
+python calibrate.py   # needs numpy — prints cosine -> z-score -> confidence_pct
+```
+The same constants become ONNX graph initializers at export time (see `calibrate.py`).
+
 ## License
 MIT
